@@ -18,7 +18,7 @@ export default function ContactPage() {
       <section className="relative w-full">
         <div className="relative overflow-hidden">
           <Image
-            src="/images/contacthero.png"
+            src="/images/contactusbannernew.png"
             alt="Contact Us"
             width={1024}
             height={180}

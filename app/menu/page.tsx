@@ -14,14 +14,15 @@ export default function MenuPage() {
     <main className="flex min-h-svh flex-1 flex-col bg-bg-main">
       <Header theme="light" />
 
-      <section className="relative w-full pt-4 sm:pt-6 lg:pt-8">
-        <div className="relative overflow-hidden">
+      <section className="relative -mt-px w-full">
+        <div className="relative w-full overflow-hidden leading-[0]">
           <Image
-            src="/images/menuhero.png"
+            src="/images/menubanner.png"
             alt="Menu — Asian Fusion, Omaha, Nebraska"
-            width={1024}
-            height={168}
+            width={2172}
+            height={439}
             priority
+            unoptimized
             sizes="100vw"
             className="block h-auto w-full"
           />

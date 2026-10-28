@@ -2,10 +2,19 @@
 
 import Reveal from "@/components/Reveal";
 import MediaImage from "@/components/MediaImage";
-import { galleryItems } from "@/data/content";
+import type { SiteContent } from "@/lib/cms/types";
 
-export default function GallerySection() {
-  const loopItems = [...galleryItems, ...galleryItems];
+type Props = {
+  content?: SiteContent["gallery"];
+};
+
+export default function GallerySection({ content }: Props) {
+  const data = content ?? {
+    eyebrow: "Shiki Moments",
+    heading: "Photo Gallery",
+    items: [],
+  };
+  const loopItems = [...data.items, ...data.items];
 
   return (
     <section
@@ -15,10 +24,10 @@ export default function GallerySection() {
       <div className="mx-auto max-w-[1280px] xl:max-w-[1380px]">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-pink-primary sm:text-[12px]">
-            Shiki Moments
+            {data.eyebrow}
           </p>
           <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.08] text-text-primary sm:text-5xl lg:text-[54px]">
-            Photo Gallery
+            {data.heading}
           </h2>
         </Reveal>
       </div>
@@ -31,7 +40,7 @@ export default function GallerySection() {
           <div className="gallery-marquee flex w-max gap-2.5 sm:gap-4">
             {loopItems.map((item, index) => (
               <div
-                key={`${item.image}-${index}`}
+                key={`${item.id || item.image}-${index}`}
                 className="group relative h-[200px] w-[140px] shrink-0 overflow-hidden rounded-[10px] sm:h-[300px] sm:w-[210px] lg:h-[360px] lg:w-[250px]"
               >
                 <MediaImage
