@@ -125,7 +125,7 @@ export function FlowerOutlineIcon({ className = "size-6" }: IconProps) {
 }
 
 export function valueIcon(name: string): ReactNode {
-  const cls = "size-9 text-[#C49A5A]";
+  const cls = "size-9";
   switch (name) {
     case "torii":
       return <ToriiIcon className={cls} />;

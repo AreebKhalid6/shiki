@@ -21,15 +21,24 @@ export const restaurant = {
   menuUrl: "https://shiki.toast.site/menu/shiki-4900-dodge-street",
 };
 
-// Nav links hidden for now — set linked: true to re-enable
+// Public, customer-facing Toast pages — purchase and balance lookup happen entirely on Toast
+export const giftCards = {
+  purchaseUrl: "https://order.toasttab.com/egiftcards/shiki-4900-dodge-street",
+  balanceUrl: "https://www.toasttab.com/shiki-4900-dodge-street/findcard",
+} as const;
+
+// Official Toast listing — booking, changes, and cancellations happen entirely on Toast
+export const reservations = {
+  url: "https://toast.app/r/shiki-4900-dodge-street",
+} as const;
+
 export const navLinks = [
-  { label: "About", href: "/about", linked: false },
-  { label: "Menu", href: "/menu", linked: false },
-  { label: "Spaces", href: "/#spaces", linked: false },
-  { label: "Private Events", href: "/#private-events", linked: false },
-  { label: "Gallery", href: "/#gallery", linked: false },
-  { label: "Gifts", href: "/#gifts", linked: false },
-  { label: "Contact", href: "/contact", linked: false },
+  { label: "About", href: "/about", linked: true },
+  { label: "Menu", href: "/menu", linked: true },
+  { label: "Reservations", href: "/reservations", linked: true },
+  { label: "Gallery", href: "/#gallery", linked: true },
+  { label: "Gift Cards", href: "/gift-cards", linked: true },
+  { label: "Contact", href: "/contact", linked: true },
 ] as const;
 
 export const experienceItems = [
