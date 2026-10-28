@@ -4,9 +4,20 @@ import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import HoverLift from "@/components/HoverLift";
 import MediaImage from "@/components/MediaImage";
-import { experienceItems } from "@/data/content";
+import type { SiteContent } from "@/lib/cms/types";
 
-export default function ExperienceSection() {
+type Props = {
+  content?: SiteContent["experience"];
+};
+
+export default function ExperienceSection({ content }: Props) {
+  const data = content ?? {
+    heading: "Moments Worth Savoring",
+    intro:
+      "Japanese inspiration and Asian flavors meet Cajun, chicken, pasta, burgers, and more options that will please every palate. Escape and indulge in something special.",
+    items: [],
+  };
+
   return (
     <section
       id="about"
@@ -28,18 +39,16 @@ export default function ExperienceSection() {
       <div className="relative mx-auto max-w-[1280px] xl:max-w-[1380px]">
         <Reveal className="mx-auto max-w-3xl text-center">
           <h2 className="font-serif text-[32px] font-medium leading-[1.08] text-text-primary sm:text-5xl lg:text-[54px]">
-            Moments Worth Savoring
+            {data.heading}
           </h2>
           <p className="mx-auto mt-3 max-w-2xl px-1 font-sans text-[13px] leading-[1.7] text-text-secondary sm:mt-4 sm:text-[15px]">
-            Japanese inspiration and Asian flavors meet Cajun, chicken, pasta,
-            burgers, and more options that will please every palate. Escape and
-            indulge in something special.
+            {data.intro}
           </p>
         </Reveal>
 
         <div className="mt-10 grid grid-cols-1 gap-8 sm:mt-14 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-6 xl:gap-8">
-          {experienceItems.map((item, index) => (
-            <Reveal key={item.title} delay={index * 0.08}>
+          {data.items.map((item, index) => (
+            <Reveal key={item.id || item.title} delay={index * 0.08}>
               <HoverLift>
                 <article className="group text-center">
                   <div className="relative mx-auto aspect-[4/5] max-w-sm overflow-hidden rounded-[10px] sm:max-w-none">

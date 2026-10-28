@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Allura, Cormorant_Garamond, Montserrat } from "next/font/google";
+import MagellanPixel from "@/components/analytics/MagellanPixel";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${cormorant.variable} ${montserrat.variable} ${allura.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-bg-main font-sans text-text-primary">
+        <MagellanPixel />
         {children}
       </body>
     </html>
